@@ -70,13 +70,17 @@ The integration suite runs a real local HTTP server against an in-memory SQLite 
 
 ## Deployment and security status
 
-This is a **private development starter**. The default configuration listens locally. It does not connect to any existing D1 database, Cloudflare deployment, payment gateway, email account, or external app. It is not yet designed for public traffic. Before a real hosted deployment:
+This is an **early open-source development starter**. The default configuration listens locally. It does not connect to any existing D1 database, Cloudflare deployment, payment gateway, email account, or external app. It is not yet designed for public traffic. Before a real hosted deployment:
 
 1. Add managed HTTPS, encrypted backups, real account recovery, stronger distributed rate limits, secret management, role management and full operational logging, security review and monitoring. Existing scrypt and cookie protection are baseline safeguards, not a security certification.
 2. Replace local SQLite/store provisioning with the chosen managed tenancy/database infrastructure; migrate and validate the composite tenant keys. Cloudflare Workers/Pages are not currently a drop-in Node/SQLite target.
 3. Implement payment-provider integration with server-side webhook signature verification, transaction idempotency and reconciliation. Current payment status fields are manual labels, not real money movement. Likewise shipment fields are operational records, not real logistics requests.
 4. Add stock reservation expiry, customer storefront and secure customer authentication, product variants/images, taxes, discounts, shipping, returns/refunds, email, merchant permissions, platform subscriptions, store onboarding, usage metering, data retention/export and regulatory policies. Existing prepaid/fulfillment statuses do not automate these processes.
 5. Add optimistic product versioning, live concurrency/load tests (stock creation is transactional, but stale product edits can overwrite a saved stock value), migration/rollback procedures, stronger password hashing policy for production and browser compatibility/accessibility QA.
-6. Establish actual source ownership, contribution rules, licence and publication review before moving any portion to a public repository. No licence is assigned or public-release permission implied by this starter.
+6. Establish a production deployment review, a clear contribution process and a maintenance plan before offering hosted services. The MIT-licensed core is provided as-is, not as a production-ready ecommerce solution.
 
 All demo records and code are isolated from the owner's existing commercial website. No live customer, brand, order or product records are included. No external credentials or provider accounts are required for this local version.
+
+## Contributing and licence
+
+Open Commerce Core v0.1.0 is released under the [MIT License](LICENSE). It is a newly initiated project: adoption and production readiness have not yet been established. Contributions and reproducible feedback are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Run the integration suite before submitting changes. Please use fictional data in issues, screenshots and tests, and never submit customer records, credentials, or production configuration.
