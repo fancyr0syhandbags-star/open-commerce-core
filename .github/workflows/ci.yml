@@ -1,0 +1,28 @@
+name: Open Commerce CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check syntax
+        run: |
+          node --check server.mjs
+          node --check db.mjs
+          node --check setup.mjs
+          node --check public/app.js
+          node --check make-preview.mjs
+      - name: API and integration tests
+        run: npm test
+      - name: Build standalone preview
+        run: npm run preview
